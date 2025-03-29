@@ -1,0 +1,28 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+def pdf_to_byteplot(pdf_path):
+    # Read PDF as binary data
+    with open(pdf_path, "rb") as f:
+        byte_data = f.read()
+    
+    # Convert bytes to a NumPy array of values 0-255
+    byte_values = np.frombuffer(byte_data, dtype=np.uint8)
+    
+    # Determine a suitable width for reshaping (e.g., 256 pixels wide)
+    width = 256
+    padded_length = (len(byte_values) + width - 1) // width * width  # Round up to multiple of width
+    padded_data = np.pad(byte_values, (0, padded_length - len(byte_values)), mode='constant', constant_values=0)
+
+    # Reshape into a 2D array
+    img_byteplot = padded_data.reshape(-1, width)
+    
+    # Plot the byteplot
+    plt.figure(figsize=(10, 6))
+    plt.imshow(img_byteplot, cmap="gray", vmin=0, vmax=255)
+    plt.axis("off")
+    plt.title("Byteplot of PDF File")
+    plt.show()
+
+# Example usage
+pdf_to_byteplot("Himanshu_08-02-2013.pdf")
