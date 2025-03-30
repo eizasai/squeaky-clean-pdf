@@ -10,3 +10,6 @@ To validate the safety of PDFs, we introduce **Squeaky Clean PDF**. Squeaky Clea
 To generate the malicious score, we visualize the PDF as a byte plot PNG and classify the image with a classification model. There has been extensive research in malware identification through image visualization, so we trained and tested our model on two large datasets, **CIC** and **VirusShare**, achieving an inference accuracy of **85.2%**.
 
 Squeaky Clean PDF is a simple and reliable way to protect your documents. **Before you open, use Squeaky Clean PDF!**
+
+## Data Pipeline
+Check our our data on [Edge Impulse](https://studio.edgeimpulse.com/public/659889/live)
