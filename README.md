@@ -1,4 +1,6 @@
 # Squeaky Clean PDF
+![Squeaky Clean PDF](https://github.com/gladstone-9/squeaky-clean-pdf/blob/main/squeaky_clean_pdf_logo.png)
+
 
 ## Background
 PDFs as an attack vector are growing. A report from HP Wolf Security finds that over 11% of harmful software now use PDFs to spread. PDFs are a ubiquitous form of communication, especially in research, so it is vital to ensure their safety for the end user.
