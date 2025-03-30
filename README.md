@@ -13,5 +13,6 @@ To generate the malicious score, we visualize the PDF as a byte plot PNG and cla
 
 Squeaky Clean PDF is a simple and reliable way to protect your documents. **Before you open, use Squeaky Clean PDF!**
 
-## Data Pipeline
-Check our our data on [Edge Impulse](https://studio.edgeimpulse.com/public/659889/live)
+## Sources
+- Check out our journey on [Devpost](https://devpost.com/software/squeaky-clean-pdf)
+- Check our our data on [Edge Impulse](https://studio.edgeimpulse.com/public/659889/live)
