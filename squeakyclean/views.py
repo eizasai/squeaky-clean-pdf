@@ -7,6 +7,7 @@ from django.utils.datastructures import MultiValueDictKeyError
 from . import classification
 import time
 import random
+import numpy as np
 
 # Create your views here.
 class HomeView(View):
@@ -24,14 +25,14 @@ class HomeView(View):
             fout.write(chunk)
         fout.close()
         # index_result = classification.get_classification("squeakyclean\\cached_files\\" + file.name)
-        index_result = classification.classify_api("squeakyclean\\cached_files\\" + file.name)
-        print(index_result)
-        message = ["Safe", "Dangerous"][index_result]
+        result = classification.classify_api("squeakyclean\\cached_files\\" + file.name)
+        message = ["Safe", "Dangerous"][np.argmax(result)]
+        benign = np.round(result[0] * 100, 2)
+        malicious = np.round(result[1] * 100, 2) 
 
         pathlib.Path.unlink("squeakyclean/cached_files/" + file.name)
-        # pathlib.Path.unlink("squeakyclean/cached_files/pdf_to_byte_plot.png")
-        # pathlib.Path.unlink("squeakyclean/cached_files/raw_features.txt")
-        return render(request, "squeakyclean/home.html", {"message": message})
+        pathlib.Path.unlink("squeakyclean/cached_files/pdf_to_byte_plot.png")
+        return render(request, "squeakyclean/home.html", {"message": message, "benign":benign, "malicious":malicious})
     
     
     
