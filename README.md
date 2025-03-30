@@ -15,4 +15,4 @@ Squeaky Clean PDF is a simple and reliable way to protect your documents. **Befo
 
 ## Sources
 - Check out our journey on [Devpost](https://devpost.com/software/squeaky-clean-pdf)
-- Check our our data on [Edge Impulse](https://studio.edgeimpulse.com/public/659889/live)
+- Check our our data pipeline on [Edge Impulse](https://studio.edgeimpulse.com/public/659889/live)
