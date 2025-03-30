@@ -21,8 +21,6 @@ def pdf_to_byteplot(pdf_path):
     plt.figure(figsize=(10, 6))
     plt.imshow(img_byteplot, cmap="gray", vmin=0, vmax=255)
     plt.axis("off")
-    plt.title("Byteplot of PDF File")
-    plt.show()
-
-# Example usage
-pdf_to_byteplot("Himanshu_08-02-2013.pdf")
+    plt.savefig("squeakyclean\\cached_files\\pdf_to_byte_plot.png", bbox_inches="tight", dpi=300)
+    # return "VirusShare_3091197f7d3d90957d226f027646afc9_byteplot.png"
+    return "squeakyclean\\cached_files\\pdf_to_byte_plot.png"
