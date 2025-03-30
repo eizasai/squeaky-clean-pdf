@@ -23,12 +23,13 @@ class HomeView(View):
         for chunk in file_content.chunks():
             fout.write(chunk)
         fout.close()
-        index_result = classification.get_classification("squeakyclean\\cached_files\\" + file.name)
+        # index_result = classification.get_classification("squeakyclean\\cached_files\\" + file.name)
+        index_result = classification.classify_api("squeakyclean\\cached_files\\" + file.name)
         print(index_result)
         message = ["Safe", "Dangerous"][index_result]
 
         pathlib.Path.unlink("squeakyclean/cached_files/" + file.name)
-        pathlib.Path.unlink("squeakyclean/cached_files/pdf_to_byte_plot.png")
+        # pathlib.Path.unlink("squeakyclean/cached_files/pdf_to_byte_plot.png")
         # pathlib.Path.unlink("squeakyclean/cached_files/raw_features.txt")
         return render(request, "squeakyclean/home.html", {"message": message})
     
